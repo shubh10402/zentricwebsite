@@ -1,17 +1,18 @@
 // components/FooterCustom.tsx
 
-import { FaLinkedin, FaTwitter, FaGithub, FaInstagram, FaHeart } from "react-icons/fa";
+import { FaLinkedin, FaTwitter, FaInstagram, FaHeart } from "react-icons/fa";
 import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
+import Image from "next/image";
 import Link from "next/link";
 
 
 export default function FooterCustom() {
   return (
-    <footer className="relative bg-linear-to-br from-blue-50 via-white to-blue-100 text-gray-600 px-6 py-24 border-t border-blue-100 overflow-hidden">
-      <div className="absolute inset-0 opacity-30 pointer-events-none">
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-blue-200 rounded-full blur-3xl" />
-        <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-blue-300 rounded-full blur-3xl" />
-      </div>
+    <footer className="relative bg-white text-gray-600 px-6 py-24 border-t  overflow-hidden">
+      {/* <div className="absolute inset-0 opacity-30 pointer-events-none">
+        <div className="absolute -top-24 -right-24 w-72 h-72  rounded-full blur-3xl" />
+        <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full blur-3xl" />
+      </div> */}
 
     <div className="relative w-full mx-auto space-y-20 pt-10">
 
@@ -20,12 +21,15 @@ export default function FooterCustom() {
 
           {/* Logo + Name */}
          <div className="flex flex-col items-start gap-5 pl-0 md:pl-4">
-            <div className="w-14 h-14 bg-blue-600 rounded-lg flex items-center justify-center shadow-md shadow-blue-100">
-              <span className="text-white text-2xl font-bold">Z</span>
-            </div>
-            <h2 className="text-gray-900 text-lg font-medium tracking-wide">
-              Zentric Technologies
-            </h2>
+            <Link href="/">
+              <Image
+                src="/Logo.svg"
+                alt="Zentric Technologies"
+                width={500}
+                height={500}
+                className="h-28 w-auto md:h-42"
+              />
+            </Link>
           </div>
 
           {/* Contact */}
