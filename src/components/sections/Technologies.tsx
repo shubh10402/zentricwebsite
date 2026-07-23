@@ -79,7 +79,7 @@ export default function Technologies() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
           {techCategories.map((category, index) => (
             <div
               key={category.title}
@@ -102,9 +102,9 @@ export default function Technologies() {
                     </h3>
                     <p className="mt-1 text-sm text-gray-500">{category.tagline}</p>
                   </div>
-                  <span className="shrink-0 text-4xl font-black leading-none text-blue-100 transition-colors duration-300 group-hover:text-blue-200">
+                  {/* <span className="shrink-0 text-4xl font-black leading-none text-blue-100 transition-colors duration-300 group-hover:text-blue-200">
                     {String(index + 1).padStart(2, "0")}
-                  </span>
+                  </span> */}
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
