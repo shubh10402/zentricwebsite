@@ -1,4 +1,4 @@
-import { Code2, Palette, Search, Wrench } from "lucide-react";
+import { Code2, Database, Megaphone, Palette, Search, Smartphone, Wrench } from "lucide-react";
 
 const services = [
   {
@@ -7,25 +7,30 @@ const services = [
     icon: Code2,
   },
   {
-    title: "UI/UX Design",
-    desc: "Clean and user-friendly design systems.",
-    icon: Palette,
+    title: "Digital Marketing",
+    desc: "Reach the right audience with data-driven campaigns that build your brand and drive real results.",
+    icon: Megaphone,
   },
   {
-    title: "SEO Optimization",
-    desc: "Improve your visibility on search engines.",
-    icon: Search,
+    title: "Mobile App Development",
+    desc: "Custom, responsive applications built for speed, clarity, and conversions.",
+    icon: Smartphone,
   },
   {
-    title: "Maintenance",
+    title:"CMS Development",
+    desc: "Custom, responsive CMS built for speed, clarity, and conversions.",
+    icon: Database,
+  },
+  {
+    title:"Maintenance & Support",
     desc: "Ongoing support, updates, and monitoring.",
     icon: Wrench,
-  },
+  }
 ];
 
 export default function Services() {
   return (
-    <section className="py-24 px-8 max-w-6xl mx-auto">
+    <section className="py-24 px-8 max-w-7xl mx-auto">
       <div className="text-center mb-14">
         <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
           What We Do
@@ -36,7 +41,7 @@ export default function Services() {
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {services.map((service) => {
           const Icon = service.icon;
 

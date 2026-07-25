@@ -146,7 +146,7 @@ export default function Contact() {
               disabled={status === "loading"}
               className="w-full bg-blue-600 hover:bg-white hover:text-blue-600 border border-blue-600 disabled:opacity-70 text-white transition p-3 rounded-lg font-semibold shadow-md shadow-blue-200"
             >
-              {status === "loading" ? "Sending..." : "Send Message"}
+              {status === "loading" ? "Sending..." : "Let's Talk"}
             </button>
 
             {status === "error" && (

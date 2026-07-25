@@ -16,7 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Zentric Technologies",
   description: "Website Development and Digital Marketing Services",
-}
+  icons: {
+    icon: [{ url: "/Z.png", type: "image/png+xml", sizes: "any" }],
+    shortcut: "/Z.png",
+    apple: "/Z.png",
+  },
+};
 export default function RootLayout({
   children,
 }: Readonly<{

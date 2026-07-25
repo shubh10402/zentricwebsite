@@ -8,11 +8,11 @@ export default function ContactPage() {
     return (
         <>
         <Navbar />
-        <div className="[&_#contact]:pt-10 [&_#contact]:pb-8 [&_#contact_.text-center]:mb-5 [&_#contact_h2]:text-xl [&_#contact_h2]:md:text-3xl">
+        <div className="[&_#contact]:pt-10 [&_#contact]:pb-8 [&_#contact_.text-center]:mb-5 [&_#contact_h2]:text-xl [&_#contact_h2]:md:text-3xl ">
           <Contact />
         </div>
 
-        <section className="px-10 pb-20 mt-10">
+        <section className="px-10 pb-20 mt-12 bg-white">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10 ">
               <p className="text-blue-600 font-bold text-2xl md:text-3xl uppercase tracking-wider mb-3">

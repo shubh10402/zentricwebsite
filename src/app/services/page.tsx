@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   Megaphone,
   Layout,
   Database,
   Search,
   Wrench,
-  ArrowRight,
   CheckCircle,
+  Smartphone
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import ServicesCTA from "@/components/sections/ServicesCTA";
+import Technologies from "@/components/sections/Technologies";
 
 export const metadata: Metadata = {
   title: "Services | Zentric Technologies",
@@ -19,6 +20,30 @@ export const metadata: Metadata = {
 };
 
 const services = [
+  {
+    title: "Web Development & Design",
+    description:
+      "Custom, responsive websites built for speed, clarity, and conversions.",
+    icon: Layout,
+    features: [
+      "Modern UI/UX design",
+      "Responsive front-end development",
+      "Fast, scalable web applications",
+      "Landing pages that convert",
+    ],
+  },
+  {
+    title: "Application Development",
+    description:
+      "Custom, responsive apps built for speed, clarity, and conversions.",
+    icon: Smartphone,
+    features: [
+      "Modern UI/UX design",
+      "Responsive front-end development",
+      "Fast, scalable web applications",
+      "Landing pages that convert",
+    ],
+  },
   {
     title: "Digital Marketing",
     description:
@@ -31,18 +56,7 @@ const services = [
       "Analytics & performance tracking",
     ],
   },
-  {
-    title: "Web Design & Development",
-    description:
-      "Custom, responsive websites built for speed, clarity, and conversions — from concept to launch.",
-    icon: Layout,
-    features: [
-      "Modern UI/UX design",
-      "Responsive front-end development",
-      "Fast, scalable web applications",
-      "Landing pages that convert",
-    ],
-  },
+ 
   {
     title: "CMS Solutions",
     description:
@@ -87,7 +101,7 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Page hero */}
-      <section className="mx-5 mt-5 text-center py-20 px-6 bg-linear-to-b from-blue-50 to-white rounded-2xl">
+      <section className="mx-5 mt-5 text-center py-20 px-6 ">
         <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4">
           What We Offer
         </p>
@@ -145,24 +159,9 @@ export default function ServicesPage() {
           })}
         </div>
       </section>
+      <Technologies />
 
-      {/* CTA */}
-      <section className="mx-5 mb-5 px-6 py-16 bg-linear-to-r from-blue-600 to-blue-700 rounded-2xl text-center text-white">
-        <h2 className="text-2xl md:text-3xl font-bold">
-          Not sure which service you need?
-        </h2>
-        <p className="mt-3 text-blue-100 max-w-lg mx-auto">
-          Tell us about your project and we&apos;ll recommend the best solution
-          for your business.
-        </p>
-        <Link
-          href="/#contact"
-          className="inline-flex items-center gap-2 mt-8 bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 rounded-full transition shadow-lg"
-        >
-          Contact Us
-          <ArrowRight size={18} />
-        </Link>
-      </section>
+      <ServicesCTA />
 
       <Footer />
     </main>
