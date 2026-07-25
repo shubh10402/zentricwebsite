@@ -17,7 +17,7 @@ export default function AboutUsPage() {
       {/* <Technologies /> */}
       <ServicesCTA />
 
-      <Footer />
+      
     </>
   );
 }
