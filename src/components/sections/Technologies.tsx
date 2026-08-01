@@ -11,8 +11,8 @@ type TechCategory = {
 
 const techCategories: TechCategory[] = [
   {
-    title: "Frontend",
-    tagline: "Interfaces users love",
+    title: "Frontend Development",
+    tagline: "Fast, modern, and responsive frontend development.",
     items: [
       { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
       { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/000000" },
@@ -35,8 +35,8 @@ const techCategories: TechCategory[] = [
     ],
   },
   {
-    title: "Backend",
-    tagline: "Powerful server-side logic",
+    title: "Backend Development",
+    tagline: "Powering secure, scalable, and reliable applications.",
     items: [
       { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/339933" },
       { name: "Express.js", icon: "https://cdn.simpleicons.org/express/000000" },
@@ -47,8 +47,8 @@ const techCategories: TechCategory[] = [
     ],
   },
   {
-    title: "Mobile",
-    tagline: "Apps for every screen",
+    title: "Mobile App Development",
+    tagline: "Smart mobile apps for modern businesses",
     items: [
       {
         name: "React Native",
@@ -64,8 +64,8 @@ const techCategories: TechCategory[] = [
     ],
   },
   {
-    title: "CMS & E-commerce",
-    tagline: "Content & online stores",
+    title: "CMS & E-commerce Solutions",
+    tagline: "Flexible and easy-to-use content management systems for modern businesses.",
     items: [
       {
         name: "WordPress",
@@ -80,8 +80,8 @@ const techCategories: TechCategory[] = [
     ],
   },
   {
-    title: "Database",
-    tagline: "Reliable data layers",
+    title: "Database Management",
+    tagline: "Storing, managing, and securing your data for optimal performance.",
     items: [
       { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb/47A248" },
       { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/4479A1" },
@@ -99,7 +99,7 @@ const techCategories: TechCategory[] = [
   },
   {
     title: "Cloud & DevOps",
-    tagline: "Deploy, scale & ship fast",
+    tagline: "Reliable cloud infrastructure built for growth and scalability.",
     items: [
       {
         name: "AWS",
@@ -135,11 +135,10 @@ export default function Technologies() {
             Tech Stack
           </p>
           <h2 className="text-4xl md:text-5xl font-bold">
-            Technologies We <span className="text-blue-600">Use</span>
+           Modern  <span className="text-blue-600">Technologies</span> We <span className="text-blue-600">Trust</span>
           </h2>
           <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-lg">
-            Modern tools we rely on to build fast, scalable, and maintainable
-            digital products.
+          We use reliable, modern technologies to build fast, scalable, secure, and future-ready digital solutions.
           </p>
         </div>
 

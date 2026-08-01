@@ -6,7 +6,7 @@ import {
   Search,
   Wrench,
   CheckCircle,
-  Smartphone
+  Smartphone,
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -23,74 +23,73 @@ const services = [
   {
     title: "Web Development & Design",
     description:
-      "Custom, responsive websites built for speed, clarity, and conversions.",
+      "Build modern, fast, and responsive websites that help your business grow, engage visitors, and convert them into customers.",
     icon: Layout,
     features: [
       "Modern UI/UX design",
       "Responsive front-end development",
-      "Fast, scalable web applications",
-      "Landing pages that convert",
+      "Fast & Scalable Web Applications",
+      "SEO-Friendly Optimization",
     ],
   },
   {
     title: "Application Development",
     description:
-      "Custom, responsive apps built for speed, clarity, and conversions.",
+      "Create fast, intuitive, and scalable mobile applications that deliver a seamless experience on every device.",
     icon: Smartphone,
     features: [
-      "Modern UI/UX design",
-      "Responsive front-end development",
-      "Fast, scalable web applications",
-      "Landing pages that convert",
+      "Native & Cross-Platform Apps",
+      "High-Performance Development",
+      "Secure & Scalable Backend",
+      "Modern UI/UX Design",
     ],
   },
   {
     title: "Digital Marketing",
     description:
-      "Reach the right audience with data-driven campaigns that build your brand and drive real results.",
+      "Grow your brand with data-driven digital marketing strategies that increase visibility, generate quality leads, and drive measurable business growth.",
     icon: Megaphone,
     features: [
-      "Social media strategy & management",
-      "Paid ads (Google, Meta & more)",
-      "Content marketing & brand growth",
-      "Analytics & performance tracking",
+      "Search Engine Optimization (SEO)",
+      "Pay-Per-Click Advertising (PPC)",
+      "Social Media Marketing",
+      "Content Marketing",
     ],
   },
- 
   {
     title: "CMS Solutions",
     description:
-      "Easy-to-manage content systems so you can update your site without touching code.",
+      "Manage your website with a flexible and easy-to-use content management system, built for performance, security, and future growth.",
     icon: Database,
     features: [
-      "WordPress, headless & custom CMS",
-      "Content structure & workflows",
-      "Admin panel setup & training",
-      "Plugin & integration support",
+      "WordPress Development",
+      "Easy Content Management",
+      "Customized Solutions",
+      "Ongoing Support & Updates",
     ],
   },
   {
-    title: "SEO",
+    title: "Search Engine Optimization ",
     description:
-      "Improve your search rankings and organic traffic with technical and on-page SEO strategies.",
+      "Improve your website's visibility on search engines with proven SEO strategies that drive organic traffic, quality leads, and long-term business growth.",
     icon: Search,
     features: [
-      "Keyword research & strategy",
-      "On-page & technical SEO audits",
-      "Site speed & Core Web Vitals",
-      "Local SEO & Google visibility",
+      "Keyword Research & Strategy",
+      "On-Page SEO Optimization",
+      "SEO Content Optimization",
+      "Technical SEO Audits",
     ],
   },
   {
-    title: "Maintenance",
+    title: "Website Maintenance & Support",
     description:
-      "Keep your website secure, updated, and running smoothly with ongoing care and support.",
+      "Keep your website secure, up-to-date, and performing at its best with reliable maintenance and ongoing technical support.",
     icon: Wrench,
     features: [
-      "Regular updates & backups",
-      "Security monitoring & fixes",
-      "Bug fixes & small enhancements",
-      "Uptime & performance checks",
+      "Regular Website Updates",
+      "Security Monitoring & Protection",
+      "Bug Fixes & Enhancements",
+      "Website Backup & Recovery",
     ],
   },
 ];
@@ -101,56 +100,55 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Page hero */}
-      <section className="mx-5 mt-5 text-center py-20 px-6 ">
-        <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4">
-          What We Offer
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-          Services That Help You{" "}
-          <span className="text-blue-600">Grow Online</span>
-        </h1>
-        <p className="mt-4 text-gray-600 text-lg md:text-xl max-w-2xl mx-auto">
-          From marketing to maintenance — we provide end-to-end digital
-          solutions tailored to your business goals.
-        </p>
+      <section className="px-8 pt-16 pb-10 text-center md:pt-20 md:pb-12">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-600">
+            What We Offer
+          </p>
+          <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+            Services That Help You{" "}
+            <span className="text-blue-600">Grow Online</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 md:text-xl">
+            From marketing to maintenance — we provide end-to-end digital
+            solutions tailored to your business goals.
+          </p>
+        </div>
       </section>
 
       {/* Services grid */}
-      <section className="py-20 px-8 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-8">
+      <section className="mx-auto max-w-6xl px-8 pb-20">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
 
             return (
               <article
                 key={service.title}
-                className="group p-8 border border-gray-200 rounded-2xl hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100 transition bg-white"
+                className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-7 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100"
               >
-                <div className="flex items-start gap-4 mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-bold text-gray-900">
-                      {service.title}
-                    </h2>
-                    <p className="text-gray-500 mt-1 text-sm leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+                  <Icon size={24} />
                 </div>
 
-                <ul className="space-y-2.5">
+                <h2 className="text-xl font-bold text-gray-900">
+                  {service.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                  {service.description}
+                </p>
+
+                <ul className="mt-6 space-y-2.5 border-t border-gray-100 pt-5">
                   {service.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-center gap-2 text-sm text-gray-600"
+                      className="flex items-start gap-2 text-sm text-gray-600"
                     >
                       <CheckCircle
                         size={16}
-                        className="text-blue-600 shrink-0"
+                        className="mt-0.5 shrink-0 text-blue-600"
                       />
-                      {feature}
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -159,10 +157,9 @@ export default function ServicesPage() {
           })}
         </div>
       </section>
+
       <Technologies />
-
       <ServicesCTA />
-
       <Footer />
     </main>
   );

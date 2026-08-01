@@ -135,6 +135,9 @@
 /* Hero section                                                       */
 /* ------------------------------------------------------------------ */
 .hero {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --glow-opacity: 1;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -145,35 +148,116 @@
   padding: 7rem 1.5rem;
   border-radius: 1.5rem;
   border: 1px solid #dbeafe;
-  background: linear-gradient(to bottom, #eff6ff, #ffffff);
+  background: #ffffff;
   isolation: isolate;
-  
 }
 
-/* Decorative glow blobs */
-.hero::before,
-.hero::after {
-  content: "";
+/* Base gray dots */
+.hero__dot-grid {
   position: absolute;
-  width: 22rem;
-  height: 22rem;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.55;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
 }
 
-.hero::before {
-  top: -6rem;
-  right: -4rem;
-  background: #bfdbfe;
+/* Blue dots follow mouse — center text area is cut out */
+.hero__dot-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--glow-opacity);
+  transition: opacity 0.3s ease;
+  background-image: radial-gradient(#2563eb 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  -webkit-mask-image:
+    radial-gradient(
+      circle 160px at var(--mouse-x) var(--mouse-y),
+      #000 0%,
+      #000 40%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 50% 48%,
+      transparent 0%,
+      transparent 58%,
+      #000 78%
+    );
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      circle 160px at var(--mouse-x) var(--mouse-y),
+      #000 0%,
+      #000 40%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 50% 48%,
+      transparent 0%,
+      transparent 58%,
+      #000 78%
+    );
+  mask-size: 100% 100%, 100% 100%;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: intersect;
 }
 
-.hero::after {
-  bottom: -6rem;
-  left: -4rem;
-  background: #93c5fd;
+/* Mobile: after delay, glow all dots (still skip center text) */
+.hero--mobile-glow .hero__dot-glow {
+  opacity: 1;
+  transition: opacity 1s ease;
+  -webkit-mask-image: radial-gradient(
+    ellipse 55% 50% at 50% 48%,
+    transparent 0%,
+    transparent 55%,
+    #000 75%
+  );
+  -webkit-mask-composite: source-over;
+  mask-image: radial-gradient(
+    ellipse 55% 50% at 50% 48%,
+    transparent 0%,
+    transparent 55%,
+    #000 75%
+  );
+  mask-composite: add;
+  animation: hero-mobile-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes hero-mobile-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--mobile-glow .hero__dot-glow {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 64rem;
+}
+
+.hero__title,
+.hero__subtitle,
+.hero__actions,
+.hero__eyebrow {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__eyebrow {
@@ -194,11 +278,12 @@
   margin: 0 auto;
   text-align: center;
   text-wrap: balance;
-  background: linear-gradient(120deg, #0a0a0a 0%, #0a0a0a 45%, #2563eb 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #0a0a0a;
   animation: hero-fade-up 0.6s ease-out both;
+}
+
+.hero__title-accent {
+  color: #2563eb;
 }
 
 .hero__title-accent {

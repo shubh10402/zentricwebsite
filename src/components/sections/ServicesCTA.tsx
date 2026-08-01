@@ -45,8 +45,8 @@ export default function ServicesCTA() {
           variants={item}
           className="relative text-3xl md:text-4xl font-bold text-gray-900 text-balance"
         >
-          Let&apos;s Build Something{" "}
-          <span className="text-blue-600">Great Together</span>
+          Let's Build Something <span className="text-blue-600">Great</span> Together
+          
         </motion.h2>
 
        
@@ -59,7 +59,7 @@ export default function ServicesCTA() {
               whileTap={{ scale: 0.97 }}
               className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700"
             >
-              Contact Us
+              Get Started
               <ArrowRight
                 size={18}
                 className="transition-transform group-hover:translate-x-1"
