@@ -137,7 +137,7 @@
 .hero {
   --mouse-x: 50%;
   --mouse-y: 50%;
-  --glow-opacity: 1;
+  --glow-opacity: 0;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -208,41 +208,10 @@
   mask-composite: intersect;
 }
 
-/* Mobile: after delay, glow all dots (still skip center text) */
-.hero--mobile-glow .hero__dot-glow {
-  opacity: 1;
-  transition: opacity 1s ease;
-  -webkit-mask-image: radial-gradient(
-    ellipse 55% 50% at 50% 48%,
-    transparent 0%,
-    transparent 55%,
-    #000 75%
-  );
-  -webkit-mask-composite: source-over;
-  mask-image: radial-gradient(
-    ellipse 55% 50% at 50% 48%,
-    transparent 0%,
-    transparent 55%,
-    #000 75%
-  );
-  mask-composite: add;
-  animation: hero-mobile-pulse 3.5s ease-in-out infinite;
-}
-
-@keyframes hero-mobile-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero--mobile-glow .hero__dot-glow {
-    animation: none;
-    opacity: 0.85;
+/* Mobile: static dots only — no glow */
+@media (hover: none), (max-width: 768px) {
+  .hero__dot-glow {
+    display: none;
   }
 }
 

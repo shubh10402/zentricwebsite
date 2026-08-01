@@ -1,28 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const canHover = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
-
-    // Desktop: mouse glow only
-    if (canHover) return;
-
-    // Mobile: auto-glow all dots after a short delay
-    const timer = window.setTimeout(() => {
-      el.classList.add("hero--mobile-glow");
-    }, 1000);
-
-    return () => window.clearTimeout(timer);
-  }, []);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const el = heroRef.current;
