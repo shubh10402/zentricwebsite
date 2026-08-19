@@ -41,7 +41,7 @@ export default function Hero() {
 
         <p className="hero__subtitle">
           We transform bold ideas into fast, scalable, and beautifully crafted
-          digital solutions. From modern websites and mobile applications to
+          digital solutions.<br /> From modern websites and mobile applications to
           strategic digital marketing, every solution is designed to help your
           business stand out, attract more customers, and grow with confidence.
         </p>

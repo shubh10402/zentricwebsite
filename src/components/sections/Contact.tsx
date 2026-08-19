@@ -35,11 +35,11 @@ export default function Contact() {
     "w-full p-3 rounded-lg bg-white border border-gray-300 text-black placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition";
 
   return (
-    <section id="contact" className="py-24 px-8">
-      <div className="text-center mb-9 ">
-        <h1 className="text-blue-600 font-bold text-2xl md:text-4xl uppercase tracking-wider mb-3">
-          Get In Touch
-        </h1>
+    <section id="contact" className="px-5 py-16 md:px-8 md:py-24">
+      <div className="mb-10 text-center md:mb-14">
+        <h2 className="text-3xl font-bold text-gray-900 md:text-5xl">
+          Get In <span className="text-blue-600">Touch</span>
+        </h2>
       </div>
 
       <AnimatePresence mode="wait">
@@ -51,23 +51,23 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="max-w-xl mx-auto text-center bg-gray-50 border border-gray-200 rounded-2xl p-10 shadow-sm hover:shadow-lg hover:shadow-blue-100 transition duration-300"
+            className="mx-auto max-w-xl rounded-2xl border border-blue-100 bg-white p-6 text-center shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-10"
           >
             {/* Animated success check */}
             <motion.div
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-              className="mx-auto w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-6"
+              className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-blue-600 md:h-20 md:w-20"
             >
-              <CheckCircle2 size={44} />
+              <CheckCircle2 size={40} />
             </motion.div>
 
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.4 }}
-              className="text-2xl md:text-3xl font-bold text-gray-800"
+              className="text-xl font-bold text-gray-900 md:text-3xl"
             >
               Thank You for Reaching Out!
             </motion.h2>
@@ -76,7 +76,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.4 }}
-              className="text-gray-600 mt-3 leading-relaxed"
+              className="mt-3 text-base leading-relaxed text-gray-500 md:text-xl"
             >
               Your message has been sent successfully. Our team will get back to
               you shortly.
@@ -86,7 +86,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.4 }}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-blue-600 font-semibold"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600"
             >
               <Clock size={18} />
               We&apos;ll reach you within 24 hours
@@ -102,13 +102,13 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16, scale: 0.98 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="max-w-xl mx-auto space-y-4 bg-gray-50 border border-gray-200 rounded-2xl p-7 shadow-sm hover:shadow-lg hover:shadow-blue-100 transition duration-300 "
+            className="mx-auto max-w-xl space-y-4 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-7"
           >
-            <h2 className="text-2xl md:text-2xl font-semibold text-gray-800 text-center">
-              Let’s Work Together
+            <h2 className="text-center text-xl font-semibold text-gray-900 md:text-3xl">
+              Let&apos;s Work Together
             </h2>
-            <p className="text-gray-600 mt-1 max-w-xl mx-auto text-center">
-              Have a project in mind? Fill the form and we'll get back to you.
+            <p className="mx-auto mt-3 max-w-xl text-center text-base text-gray-500 md:text-xl">
+              Have a project in mind? Fill the form and we&apos;ll get back to you.
             </p>
             <input
               type="text"

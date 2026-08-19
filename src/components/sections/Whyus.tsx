@@ -25,29 +25,31 @@ const points = [
 
 export default function WhyUs() {
   return (
-    <section className="bg-white py-24 px-8">
+    <section className="bg-white px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
-        {/* Heading — centered at top */}
-        <div className="mb-14 text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Why Choose Us</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-gray-500">
+        <div className="mb-10 text-center md:mb-14">
+          <h2 className="text-3xl font-bold md:text-5xl">
+            Why <span className="text-blue-600">Choose</span> Zentric
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base text-gray-500 md:text-xl">
             We provide solutions that help your business grow faster.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {points.map((point) => (
             <div
               key={point.title}
-              className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-6 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100"
+              className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100 md:p-6"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
                 <point.icon size={20} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold">{point.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-gray-500">
+                <h3 className="text-lg font-semibold md:text-xl">
+                  {point.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-500 md:text-base">
                   {point.desc}
                 </p>
               </div>

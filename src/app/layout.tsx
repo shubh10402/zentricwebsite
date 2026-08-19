@@ -14,13 +14,50 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Zentric Technologies",
-  description: "Website Development and Digital Marketing Services",
-  icons: {
-    icon: [{ url: "/Z.png", type: "image/png+xml", sizes: "any" }],
-    shortcut: "/Z.png",
-    apple: "/Z.png",
+  title:
+  { default: "Zentric Technologies | Web & Mobile Development | Digital Marketing Services",
+    template: "%s | Zentric Technologies",
   },
+  metadataBase: new URL("https://zentrictechnologies.com"),
+  description: "Website Development & Mobile App Development | Digital Marketing Services",
+  keywords:[
+    "Website Development",
+    "Mobile App Development",
+    "Digital Marketing",
+    "SEO",
+    "App Development",
+    "Web Development",
+    "Zentric Technologies",
+    "Marketing Agency",
+  ],
+  authors: [{ name: "Zentric Technologies" }],
+  creator: "Zentric Technologies",
+  publisher: "Zentric Technologies",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    url: "https://zentrictechnologies.com",
+    siteName: "Zentric Technologies",
+    images: [
+      { url: "/images/brand/Tabicon.svg", width: 1200, height: 630, alt: "Zentric Technologies" },
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zentric Technologies",
+    description: "Website Development & Mobile App Development | Digital Marketing Services",
+    images: ["/images/brand/Tabicon.svg"],
+    
+  },
+  icons: {
+    icon: [{ url: "/images/brand/Tabicon.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: "/images/brand/Tabicon.svg",
+    apple: "/images/brand/Tabicon.svg",
+  },
+  
 };
 export default function RootLayout({
   children,

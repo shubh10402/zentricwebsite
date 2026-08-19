@@ -128,39 +128,42 @@ const techCategories: TechCategory[] = [
 
 export default function Technologies() {
   return (
-    <section className="py-24 px-8 bg-linear-to-b from-blue-50/50 via-white to-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
+    <section className="bg-white px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 text-center md:mb-14">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600 ">
             Tech Stack
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-           Modern  <span className="text-blue-600">Technologies</span> We <span className="text-blue-600">Trust</span>
+          <h2 className="text-3xl font-bold md:text-5xl">
+            Modern <span className="text-blue-600">Technologies</span>
+            <br className="md:hidden" /> We{" "}
+            <span className="text-blue-600">Trust</span>
           </h2>
-          <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-lg">
-          We use reliable, modern technologies to build fast, scalable, secure, and future-ready digital solutions.
+          <p className="mx-auto mt-3 max-w-2xl text-base text-gray-500 md:text-xl">
+            We use reliable, modern technologies to build fast, scalable,
+            secure, and future-ready digital solutions.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {techCategories.map((category) => (
             <div
               key={category.title}
-              className="group relative overflow-hidden rounded-3xl border border-blue-100/80 bg-white p-7 md:p-8 shadow-[0_8px_30px_rgba(37,99,235,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-[0_20px_50px_rgba(37,99,235,0.12)]"
+              className="group relative overflow-hidden rounded-3xl border border-blue-100/80 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-[0_20px_50px_rgba(37,99,235,0.12)] md:p-8"
             >
               <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-blue-50/0 via-blue-50/0 to-blue-100/0 transition-all duration-300 group-hover:from-blue-50/80 group-hover:via-white group-hover:to--50/40" />
 
-              <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-blue-400/10 blur-3xl transition-opacity duration-300 group-hover:opacity-100 opacity-60" />
+              <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-blue-400/10 opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
 
               <div className="relative">
-                <div className="mb-6 h-1 w-12 rounded-full bg-linear-to-r from-blue-600 to-blue-300 transition-all duration-300 group-hover:w-24" />
+                <div className="mb-5 h-1 w-12 rounded-full bg-linear-to-r from-blue-600 to-blue-300 transition-all duration-300 group-hover:w-24 md:mb-6" />
 
-                <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="mb-5 flex items-start justify-between gap-4 md:mb-6">
                   <div>
-                    <h3 className="text-xl md:text-2xl font-bold text-gray-900">
+                    <h3 className="text-lg font-semibold text-gray-900 md:text-xl">
                       {category.title}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm leading-relaxed text-gray-500 md:text-base">
                       {category.tagline}
                     </p>
                   </div>
@@ -170,7 +173,7 @@ export default function Technologies() {
                   {category.items.map((tech) => (
                     <span
                       key={tech.name}
-                      className="group/tech inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.20] hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.18)]"
+                      className="group/tech inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.20] hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.18)] md:px-4 md:py-2"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

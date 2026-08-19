@@ -16,7 +16,7 @@ import Technologies from "@/components/sections/Technologies";
 export const metadata: Metadata = {
   title: "Services | Zentric Technologies",
   description:
-    "Digital marketing, web design & development, CMS, SEO, and maintenance services from Zentric Technologies.",
+    "We offer a wide range of services including web development, mobile app development, digital marketing, CMS, SEO, and maintenance services.",
 };
 
 const services = [
@@ -100,16 +100,16 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Page hero */}
-      <section className="px-8 pt-16 pb-10 text-center md:pt-20 md:pb-12">
+      <section className="px-5 pt-12 pb-8 text-center md:px-8 md:pt-20 md:pb-12">
         <div className="mx-auto max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-600">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600">
             What We Offer
           </p>
-          <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+          <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             Services That Help You{" "}
             <span className="text-blue-600">Grow Online</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 md:text-xl">
+          <p className="mx-auto mt-3 max-w-2xl text-base text-gray-500 md:text-xl">
             From marketing to maintenance — we provide end-to-end digital
             solutions tailored to your business goals.
           </p>
@@ -117,32 +117,32 @@ export default function ServicesPage() {
       </section>
 
       {/* Services grid */}
-      <section className="mx-auto max-w-6xl px-8 pb-20">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
           {services.map((service) => {
             const Icon = service.icon;
 
             return (
               <article
                 key={service.title}
-                className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-7 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100"
+                className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100 md:p-6"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
-                  <Icon size={24} />
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+                  <Icon size={22} />
                 </div>
 
-                <h2 className="text-xl font-bold text-gray-900">
+                <h3 className="mb-2 text-lg font-semibold text-gray-900 md:text-xl">
                   {service.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-500 md:text-base">
                   {service.description}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-gray-100 pt-5">
+                <ul className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 md:mt-6">
                   {service.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-sm text-gray-600"
+                      className="flex items-start gap-2 text-sm text-gray-500 md:text-base"
                     >
                       <CheckCircle
                         size={16}

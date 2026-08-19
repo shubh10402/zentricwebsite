@@ -22,32 +22,28 @@ const item = {
 
 export default function ServicesCTA() {
   return (
-    <section className="px-8 pb-24">
+    <section className="px-5 pb-16 md:px-8 md:pb-24">
       <motion.div
-        className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-gray-200 bg-white px-8 py-14 text-center shadow-[0_8px_30px_rgba(37,99,235,0.06)] md:px-12 md:py-16"
+        className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-gray-200 bg-white px-5 py-10 text-center shadow-[0_8px_30px_rgba(37,99,235,0.06)] md:px-12 md:py-16"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
         variants={container}
       >
-        {/* Subtle decorative glow on white */}
-        
-       
-
-        {/* <motion.p
-          variants={item}
-          className="relative text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4"
-        >
-          Ready to get started?
-        </motion.p> */}
-
         <motion.h2
           variants={item}
-          className="relative text-3xl md:text-4xl font-bold text-gray-900 text-balance"
+          className="relative text-balance text-3xl font-bold text-gray-900 md:text-5xl"
         >
-          Let's Build Something <span className="text-blue-600">Great</span> Together
-          
+          Let's Build Something <span className="text-blue-600">Great</span>{" "}
+          Together
         </motion.h2>
+        <motion.p
+          variants={item}
+          className="relative mt-3 text-balance text-base text-gray-500 md:text-xl"
+        >
+          We deliver custom digital solutions that help businesses innovate,
+          grow, and succeed in a competitive digital landscape.
+        </motion.p>
 
        
 

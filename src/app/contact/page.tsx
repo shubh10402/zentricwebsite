@@ -3,89 +3,100 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
 import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Zentric Technologies",
+  description: "Contact Zentric Technologies, a leading web development, mobile app development and digital marketing company.",
+};
 
 export default function ContactPage() {
-    return (
-        <>
-        <Navbar />
-        <div className="[&_#contact]:pt-10 [&_#contact]:pb-8 [&_#contact_.text-center]:mb-5 [&_#contact_h2]:text-xl [&_#contact_h2]:md:text-3xl ">
-          <Contact />
-        </div>
+  return (
+    <main className="min-h-screen bg-white text-black">
+      <Navbar />
+      <Contact />
 
-        <section className="px-10 pb-20 mt-12 bg-white">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-10 ">
-              <p className="text-blue-600 font-bold text-2xl md:text-3xl uppercase tracking-wider mb-3">
-              Reach {''}
-              <span className="text-black"> us at</span> 
-              </p>
-            </div>
+      <section className="bg-white px-5 pb-16 md:px-8 md:pb-24">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-10 text-center md:mb-14">
+            <h2 className="text-3xl font-bold text-gray-900 md:text-5xl">
+              Reach <span className="text-blue-600">Us At</span>
+            </h2>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-              <a
-                href="mailto:zentrictechnologies@gmail.com"
-                className="flex items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:shadow-blue-100 hover:border-blue-200 transition duration-300"
-              >
-                <span className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
-                  <HiOutlineMail className="text-white text-xl" />
-                </span>
-                <div>
-                  <p className="text-sm text-gray-500 font-medium">Email</p>
-                  <p className="text-gray-800 font-semibold">zentrictechnologies@gmail.com</p>
-                </div>
-              </a>
-
-              <a
-                href="tel:+919925990550"
-                className="flex items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:shadow-blue-100 hover:border-blue-200 transition duration-300"
-              >
-                <span className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
-                  <HiOutlinePhone className="text-white text-xl" />
-                </span>
-                <div>
-                  <p className="text-sm text-gray-500 font-medium">Phone</p>
-                  <p className="text-gray-800 font-semibold">+91-9925990550</p>
-                </div>
-              </a>
-            </div>
-
-            <div className="text-center bg-gray-50 border border-gray-200 rounded-2xl p-8 shadow-sm">
-              <h3 className="text-gray-800 font-semibold text-xl mb-2">Follow Us</h3>
-              <p className="text-gray-600 mb-6">Stay connected on social media</p>
-              <div className="flex justify-center gap-6 text-2xl">
-                <a
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="text-gray-500 hover:text-blue-600 transition hover:scale-110"
-                >
-                  <FaLinkedin />
-                </a>
-                <a
-                  href="https://x.com/zentrictec29692"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Twitter"
-                  className="text-gray-500 hover:text-blue-600 transition hover:scale-110"
-                >
-                  <FaTwitter />
-                </a>
-                <a
-                  href="https://www.instagram.com/zentrictechnologies/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="text-gray-500 hover:text-blue-600 transition hover:scale-110"
-                >
-                  <FaInstagram />
-                </a>
+          <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mb-10 md:gap-6">
+            <a
+              href="mailto:zentrictechnologies@gmail.com"
+              className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-6"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-600">
+                <HiOutlineMail className="text-xl text-white" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-gray-500">Email</p>
+                <p className="truncate text-base font-semibold text-gray-900 md:text-lg">
+                  zentrictechnologies@gmail.com
+                </p>
               </div>
+            </a>
+
+            <a
+              href="tel:+919925990550"
+              className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-6"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-600">
+                <HiOutlinePhone className="text-xl text-white" />
+              </span>
+              <div>
+                <p className="text-sm font-medium text-gray-500">Phone</p>
+                <p className="text-base font-semibold text-gray-900 md:text-lg">
+                  +91-9925990550
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center shadow-sm md:p-8">
+            <h3 className="mb-2 text-lg font-semibold text-gray-900 md:text-xl">
+              Follow Us
+            </h3>
+            <p className="mb-6 text-sm leading-relaxed text-gray-500 md:text-base">
+              Stay connected on social media
+            </p>
+            <div className="flex justify-center gap-6 text-2xl">
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href="https://x.com/zentrictec29692"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter"
+                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
+              >
+                <FaTwitter />
+              </a>
+              <a
+                href="https://www.instagram.com/zentrictechnologies/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
+              >
+                <FaInstagram />
+              </a>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Footer />
-    </>
-    )
+      <Footer />
+    </main>
+  );
 }

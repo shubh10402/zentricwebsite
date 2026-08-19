@@ -3,12 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { FaArrowCircleRight, FaUserPlus } from "react-icons/fa";
 import { HiOutlineMenu, HiX } from "react-icons/hi";
+
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/aboutus", label: "About" },
   { href: "/services", label: "Services" },
+  // { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -17,7 +20,7 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="sticky top-0 z-50 relative backdrop-blur-md bg-white/80 border-b border-blue-100">
+    <nav className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-blue-100">
       <div className="flex justify-between items-center px-5 pt-2.5 md:pt-2 pb-0.5">
         <Link
           href="/"
@@ -25,11 +28,11 @@ export default function Navbar() {
           onClick={closeMenu}
         >
           <Image
-            src="/Logo.svg"
+            src="/images/brand/Logo.svg"
             alt="Zentric Technologies"
-            width={220}
-            height={178}
-            className="h-14 w-auto md:h-[4.5rem] object-contain"
+            width={280}
+            height={226}
+            className="h-16  w-auto object-contain md:h-20 md:w-40"
             priority
           />
         </Link>
@@ -48,13 +51,13 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Contact button - always visible */}
-          <Link href="/contact">
+          {/* Contact button - smaller on mobile, normal on desktop */}
+          <Link href="/contact">  
             <button
               type="button"
-              className="bg-blue-600 hover:bg-blue-700 text-white text-lg px-5 py-1.5  rounded-lg font-medium transition"
+              className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-3 py-1 rounded-full w-24 h-8 md:text-lg md:px-5 md:py-1.5 md:w-36 md:h-11 flex items-center justify-center font-medium transition"
             >
-              Contact
+              Contact Us 
             </button>
           </Link>
 
@@ -80,7 +83,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="hover:text-blue-600 transition text-xl font-medium"
+                className="hover:text-blue-600 transition text-lg font-medium"
               >
                 {link.label}
               </Link>
