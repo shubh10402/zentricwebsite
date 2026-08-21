@@ -75,7 +75,7 @@ export default function FooterCustom() {
             Social Media
           </h3>
           <div className="flex gap-6 text-xl">
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">       
+            <a href="https://www.linkedin.com/company/zentric-technologies" target="_blank" rel="noopener noreferrer">       
               <FaLinkedin className="cursor-pointer text-gray-500 transition hover:scale-110 hover:text-blue-600" />
             </a>
             <a href="https://x.com/zentrictec29692" target="_blank" rel="noopener noreferrer">
