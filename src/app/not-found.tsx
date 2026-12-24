@@ -1,38 +1,42 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Home, ArrowLeft } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { ButtonLink } from "@/components/ui/Button";
+import { FEATURED_SERVICES } from "@/data/service-list";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-white text-black flex flex-col">
-      <Navbar />
-
-      <section className="flex-1 flex flex-col items-center justify-center text-center px-6 py-24">
-        <p className="text-[6rem] md:text-[9rem] font-bold leading-none bg-linear-to-b from-blue-600 to-blue-300 bg-clip-text text-transparent">
-          404
+    <section className="nf">
+      <div className="wrap">
+        <svg className="nf-ring" viewBox="355 -10 809 809" aria-hidden="true" focusable="false">
+          <circle cx="759.55" cy="394.5" r="352" transform="rotate(-90 759.55 394.5)" pathLength={316} />
+          <use href="/images/brand/zt-mark.svg#glyphs" />
+        </svg>
+        <p className="nf-404">404</p>
+        <h1>This page does not exist</h1>
+        <p className="lede mx-auto mt-4">
+          The link may be old or mistyped. Try the homepage, or go straight to one of our services.
         </p>
-        <h1 className="mt-2 text-2xl md:text-3xl font-bold text-gray-900">
-          Page not found
-        </h1>
-        <p className="mt-3 max-w-md text-gray-500">
-          The page you&apos;re looking for doesn&apos;t exist or may have been
-          moved.
-        </p>
-
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition"
-          >
-            <Home size={18} />
-            Back to Home
-          </Link>
-          
+        <div className="acts">
+          <ButtonLink href="/">Go to the homepage</ButtonLink>
+          <ButtonLink href="/services" variant="s" arrow>
+            See all services
+          </ButtonLink>
         </div>
-      </section>
-
-      <Footer />
-    </main>
+        <ul className="chips">
+          {FEATURED_SERVICES.map((s) => (
+            <li key={s.slug} className="p-0!">
+              <Link href={`/services/${s.slug}`} className="block px-[14px] py-[7px]">
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

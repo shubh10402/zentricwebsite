@@ -1,0 +1,182 @@
+/* Manage tab demo (CmsDemo). Scoped under the stage's class; stage pixels. */
+.cd-stage .ss-stage {
+  --gutter: 28px;
+  overflow: hidden;
+}
+.cd-stage .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+/* The content system: pinned top-left, runs off the bottom. */
+.cd-stage .cd-window {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: 510px;
+  height: 520px;
+  box-shadow: var(--ss-shadow-hero);
+}
+/* Compact: whole across, off the bottom, what shows about square. */
+.cd-stage [data-layout="compact"] .cd-window {
+  width: calc(358px - 2 * var(--gutter));
+  height: 400px;
+}
+.cd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 10px;
+}
+.cd-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.cd-nav[data-active] {
+  background: var(--ss-surface);
+}
+.cd-main {
+  position: relative;
+  height: 100%;
+  padding: 4px 16px 16px;
+}
+/* Fixed tracks: a status or a button changing width never moves its neighbours. */
+.cd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px 100px;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  border-bottom: 1px solid var(--ss-line-faint);
+}
+.cd-row > :nth-child(2) {
+  justify-self: start;
+}
+.cd-row > :last-child {
+  grid-column: 3;
+  justify-self: end;
+}
+.cd-row-new {
+  border-bottom-color: var(--ss-line);
+}
+/* A field whose box sits on the column (the heading's edge); the words are inset by its padding,
+   while typing and after, so nothing moves when the ring fades. */
+.cd-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.cd-title[data-typing] {
+  background: var(--ss-canvas);
+  box-shadow: inset 0 0 0 1px var(--ss-accent);
+}
+.cd-caret {
+  width: 1.5px;
+  height: 15px;
+  margin-left: 1px;
+  background: var(--ss-accent);
+  animation: cd-blink 1s steps(1) infinite;
+}
+@keyframes cd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* One footprint for every label (Publish, Publishing, View page): the label changes inside it. */
+.cd-stage .cd-pub {
+  flex: none;
+  width: 100px;
+  justify-content: center;
+}
+.cd-row .ss-badge {
+  justify-self: start;
+}
+.cd-toast {
+  position: absolute;
+  left: 16px;
+  top: 344px;
+}
+.cd-stage [data-layout="compact"] .cd-toast {
+  top: 62px;
+}
+
+/* The shop's site on a phone: straddles the window's right edge below the new row.
+   Inside the phone screen 1px is one iOS point; the Phone scales the screen. */
+.cd-stage .cd-phone {
+  position: absolute;
+  right: var(--gutter);
+  top: 164px;
+  box-shadow: var(--ss-shadow-satellite), 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.cd-stage [data-layout="compact"] .cd-phone {
+  top: 170px;
+}
+.cd-site {
+  /* The site is a light page: light placeholder inks on the white screen. */
+  --ss-ink-1: rgba(0, 0, 0, 0.05);
+  --ss-ink-2: rgba(0, 0, 0, 0.08);
+  --ss-ink-3: rgba(0, 0, 0, 0.11);
+  --ss-ink-4: rgba(0, 0, 0, 0.75);
+  padding: 4px 22px 0;
+  color: #16181d;
+  font-family: var(--font-sans);
+}
+.cd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+}
+.cd-kicker {
+  display: block;
+  margin: 18px 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #16181d;
+}
+.cd-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+.cd-thumb {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+}
+.cd-thumb-new {
+  background: linear-gradient(135deg, #ffd27f, #f28a3c 62%, #d9562b);
+}
+.cd-card-t {
+  display: grid;
+  gap: 10px;
+}
+.cd-card-t b {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #16181d;
+}
+
+/* Pause sits over the phone's white screen: give it its own dark disc. */
+.cms-demo .loop-ctl {
+  background: #1c1f27;
+  border-color: #3a3f4b;
+  color: #e8eaf0;
+  opacity: 0.92;
+}

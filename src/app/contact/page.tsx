@@ -1,102 +1,93 @@
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import { FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
-import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
-import { Metadata } from "next";
+import { Mail, Phone } from "lucide-react";
+import PageHero from "@/components/hero/PageHero";
+import JsonLd from "@/components/JsonLd";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import ProjectPlanner from "@/components/sections/ProjectPlanner";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Zentric Technologies",
-  description: "Contact Zentric Technologies, a leading web development, mobile app development and digital marketing company.",
-};
+const description =
+  "Call +91 99259 90550 or send your project details. Zentric Technologies replies within 24 hours with a free consultation and quote.";
+
+export const metadata = pageMetadata({
+  title: "Contact Us – Get a Free Website Quote",
+  description,
+  path: "/contact",
+});
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white text-black">
-      <Navbar />
-      <Contact />
+    <>
+      <JsonLd data={webPageJsonLd("ContactPage", "Contact Zentric Technologies", "/contact", description)} />
+      <PageHero
+        breadcrumbs={[{ name: "Contact", path: "/contact" }]}
+        title="Contact Zentric Technologies"
+        lede={`Tell us what you want to build or improve. We reply within 24 hours, and the first consultation and quote are free.`}
+      />
 
-      <section className="bg-white px-5 pb-16 md:px-8 md:pb-24">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-10 text-center md:mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 md:text-5xl">
-              Reach <span className="text-blue-600">Us At</span>
-            </h2>
-          </div>
-
-          <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mb-10 md:gap-6">
-            <a
-              href="mailto:zentrictechnologies@gmail.com"
-              className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-6"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-600">
-                <HiOutlineMail className="text-xl text-white" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-gray-500">Email</p>
-                <p className="truncate text-base font-semibold text-gray-900 md:text-lg">
-                  zentrictechnologies@gmail.com
-                </p>
-              </div>
-            </a>
-
-            <a
-              href="tel:+919925990550"
-              className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition duration-300 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100 md:p-6"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-600">
-                <HiOutlinePhone className="text-xl text-white" />
-              </span>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Phone</p>
-                <p className="text-base font-semibold text-gray-900 md:text-lg">
-                  +91-9925990550
-                </p>
-              </div>
-            </a>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center shadow-sm md:p-8">
-            <h3 className="mb-2 text-lg font-semibold text-gray-900 md:text-xl">
-              Follow Us
-            </h3>
-            <p className="mb-6 text-sm leading-relaxed text-gray-500 md:text-base">
-              Stay connected on social media
-            </p>
-            <div className="flex justify-center gap-6 text-2xl">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
-              >
-                <FaLinkedin />
-              </a>
-              <a
-                href="https://x.com/zentrictec29692"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
-              >
-                <FaTwitter />
-              </a>
-              <a
-                href="https://www.instagram.com/zentrictechnologies/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="text-gray-500 transition hover:scale-110 hover:text-blue-600"
-              >
-                <FaInstagram />
-              </a>
-            </div>
-          </div>
+      <section className="band tint-band" aria-labelledby="h-plan">
+        <div className="wrap">
+          <ProjectPlanner
+            headingId="h-plan"
+            title="Plan your project"
+            lede="Choose what you need and how to reach you. Your brief builds as you go; send it to us here or continue on WhatsApp."
+          />
         </div>
       </section>
 
-      <Footer />
-    </main>
+      <section className="band" aria-labelledby="h-direct">
+        <div className="wrap">
+          <h2 id="h-direct" className="mb-7">
+            Prefer to talk?
+          </h2>
+          <ul className="grid-f">
+            <li>
+              <a className="tile h-full" href={SITE.whatsapp} {...ext}>
+                <span className="ficon" aria-hidden="true">
+                  <WhatsAppIcon className="h-[22px] w-[22px]" />
+                </span>
+                <h3>WhatsApp</h3>
+                <p>Chat with us</p>
+              </a>
+            </li>
+            <li>
+              <a className="tile h-full" href={SITE.phoneHref}>
+                <span className="ficon" aria-hidden="true">
+                  <Phone />
+                </span>
+                <h3>Phone</h3>
+                <p>{SITE.phoneDisplay}</p>
+              </a>
+            </li>
+            <li>
+              <a className="tile h-full" href={`mailto:${SITE.email}`}>
+                <span className="ficon" aria-hidden="true">
+                  <Mail />
+                </span>
+                <h3>Email</h3>
+                <p className="[overflow-wrap:anywhere]">{SITE.email}</p>
+              </a>
+            </li>
+          </ul>
+          <p className="note mt-[18px] text-[0.92rem]!">
+            {SITE.locationLine} Follow us on{" "}
+            <a href={SITE.social.linkedin} {...ext} className="underline underline-offset-2 hover:text-acc">
+              LinkedIn
+            </a>
+            ,{" "}
+            <a href={SITE.social.instagram} {...ext} className="underline underline-offset-2 hover:text-acc">
+              Instagram
+            </a>{" "}
+            and{" "}
+            <a href={SITE.social.x} {...ext} className="underline underline-offset-2 hover:text-acc">
+              X
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+    </>
   );
 }
