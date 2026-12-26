@@ -102,7 +102,7 @@ export default function Footer() {
         {/* Decorative wordmark, drawn by CSS from data-t so it is not page text. */}
         <div className="foot-big" aria-hidden="true" data-t="Zentric Technologies" />
         <div className="foot-bottom">
-          <p>© {year} Zentric Technologies. All rights reserved</p>
+          <p>© {year} Zentric Technologies. All rights reserved.</p>
         </div>
       </div>
     </footer>
