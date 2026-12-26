@@ -6,7 +6,7 @@ import type { Faq as FaqItem } from "@/data/services";
 type FaqProps = {
   faqs: FaqItem[];
   title?: string;
-  lede?: string;
+  lede?: React.ReactNode;
   headingId?: string;
   /** Remove the top padding when the previous section already provides the space. */
   flushTop?: boolean;

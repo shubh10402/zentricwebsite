@@ -13,7 +13,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const description =
-  "Hire web and app developers in India from Zentric Technologies, Ahmedabad. Next.js, React Native, Flutter and WordPress work for US, UK and UAE businesses.";
+  "Hire web and app developers in India from Zentric Technologies. Next.js, React Native, Flutter and WordPress work for US, UK, European and UAE clients.";
 
 export const metadata = pageMetadata({
   title: "Hire Web & App Developers in India",
@@ -32,6 +32,7 @@ const serviceJsonLd = {
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
+    { "@type": "Place", name: "Europe" },
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Country", name: "India" },
   ],
@@ -64,7 +65,7 @@ const models = [
 
 const zones = [
   {
-    region: "United Arab Emirates",
+    region: "Dubai and the UAE",
     diff: "India is 1 h 30 min ahead",
     text: "Almost the whole working day overlaps, so calls fit easily on either side.",
   },
@@ -72,6 +73,11 @@ const zones = [
     region: "United Kingdom",
     diff: "India is 4 h 30 min ahead (5 h 30 min in winter)",
     text: "UK mornings overlap with Indian afternoons, which is when we schedule calls and reviews.",
+  },
+  {
+    region: "Central Europe",
+    diff: "India is 3 h 30 min ahead (4 h 30 min in winter)",
+    text: "Your morning is our afternoon, which leaves shared hours each day for calls and reviews.",
   },
   {
     region: "United States",
@@ -106,6 +112,14 @@ const faqs = [
     a: "Next.js, React, Node.js, React Native, Flutter, Laravel, WordPress and Shopify, among others. The full list is on our services page.",
   },
   {
+    q: "How is the work checked before launch?",
+    a: "We test every project on phones and computers before launch. You get to see it and review it too, before it goes live.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "Free maintenance is included for a short period after launch, and we fix any problem that comes up in that time. After that, ongoing maintenance is a paid service.",
+  },
+  {
     q: "How do we get started?",
     a: "Send your project details through the contact form or WhatsApp. We reply within 24 hours to book a free consultation call.",
   },
@@ -119,7 +133,7 @@ export default function HireDevelopersPage() {
       <PageHero
         breadcrumbs={[{ name: "Hire developers", path: "/hire-developers" }]}
         title="Hire web & app developers in India"
-        lede="Zentric Technologies builds websites, web apps and mobile apps for startups and businesses in the US, UK, UAE and beyond, from our team in India."
+        lede="Zentric Technologies builds websites, web apps and mobile apps for startups and businesses in the US, UK, Europe, Dubai and beyond, from our team in India."
         visual={
           <div className="ink-card">
             <p className="mb-5 text-[1.15rem] font-semibold tracking-[-0.02em]">Your day, our day</p>
@@ -166,7 +180,7 @@ export default function HireDevelopersPage() {
             title="Working across time zones"
             lede="Our team works on India Standard Time (UTC+5:30). Here is how that lines up with your working day."
           />
-          <ul className="grid-f">
+          <ul className="grid-2">
             {zones.map((z) => (
               <li key={z.region} className="tile">
                 <span className="ficon" aria-hidden="true">

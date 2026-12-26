@@ -7,6 +7,7 @@ import ProjectPlanner from "@/components/sections/ProjectPlanner";
 import ServiceTabs from "@/components/sections/ServiceTabs";
 import TechMarquee from "@/components/sections/TechMarquee";
 import WhyBento from "@/components/sections/WhyBento";
+import TextLink from "@/components/ui/TextLink";
 import { BUILD_PROCESS } from "@/data/services";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -67,7 +68,17 @@ export default function Home() {
         </div>
       </section>
       <WhyBento />
-      <Faq faqs={homeFaqs} title="Questions clients ask first" flushTop />
+      <Faq
+        faqs={homeFaqs}
+        title="Questions clients ask first"
+        lede={
+          <>
+            Based outside India? See how to <TextLink href="/hire-developers">hire our web and app developers</TextLink>.
+            Anything else, ask us on WhatsApp.
+          </>
+        }
+        flushTop
+      />
       <CtaBand />
     </>
   );

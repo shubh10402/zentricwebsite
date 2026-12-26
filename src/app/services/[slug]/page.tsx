@@ -13,6 +13,7 @@ import StepsGrid from "@/components/sections/StepsGrid";
 import { PlanButton, WhatsAppButton } from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
 import TechChips from "@/components/ui/TechChips";
+import TextLink from "@/components/ui/TextLink";
 import { getServiceSummary } from "@/data/service-list";
 import { BUILD_PROCESS, SERVICES, getService } from "@/data/services";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
@@ -68,6 +69,13 @@ const BUILD_NOUN: Record<string, string> = {
 
 /** Clients outside India are served for these. */
 const INTERNATIONAL = new Set(["nextjs-development", "mobile-app-development", "react-native-flutter-apps"]);
+
+/** Link words to /hire-developers on the services clients abroad use most (each page has its own words). */
+const HIRE_LINK: Record<string, string> = {
+  "nextjs-development": "hire Next.js developers in India",
+  "mobile-app-development": "hire app developers in India",
+  "react-native-flutter-apps": "hire React Native and Flutter developers",
+};
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
@@ -173,7 +181,17 @@ export default async function ServicePage({ params }: Props) {
       <Faq
         faqs={service.faqs}
         title={`${summary.name} questions`}
-        lede="Answers to what clients ask before they start."
+        lede={
+          HIRE_LINK[service.slug] ? (
+            <>
+              Answers to what clients ask before they start. Based outside India? You can{" "}
+              <TextLink href="/hire-developers">{HIRE_LINK[service.slug]}</TextLink> for a fixed-price project or by the
+              month.
+            </>
+          ) : (
+            "Answers to what clients ask before they start."
+          )
+        }
         headingId="h-faq"
       />
 

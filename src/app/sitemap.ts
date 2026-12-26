@@ -7,14 +7,19 @@ import { SITE } from "@/lib/site";
  * lastmod. Update a page's date when its content changes.
  */
 const V2_LAUNCH = "2026-12-25";
+const HIRE_UPDATE = "2026-12-26";
 const LAST_MODIFIED: Record<string, string> = {
-  "": V2_LAUNCH,
+  "": HIRE_UPDATE,
   "/services": V2_LAUNCH,
-  "/hire-developers": V2_LAUNCH,
+  "/hire-developers": HIRE_UPDATE,
   "/aboutus": V2_LAUNCH,
   "/contact": V2_LAUNCH,
 };
-const SERVICE_LAST_MODIFIED: Record<string, string> = {};
+const SERVICE_LAST_MODIFIED: Record<string, string> = {
+  "nextjs-development": HIRE_UPDATE,
+  "mobile-app-development": HIRE_UPDATE,
+  "react-native-flutter-apps": HIRE_UPDATE,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
