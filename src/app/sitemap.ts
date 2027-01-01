@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_LIST } from "@/data/service-list";
+import { getPosts } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
 /**
@@ -21,7 +22,11 @@ const SERVICE_LAST_MODIFIED: Record<string, string> = {
   "react-native-flutter-apps": HIRE_UPDATE,
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** New blog posts join the sitemap by themselves. */
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
@@ -29,10 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/hire-developers", priority: 0.8, changeFrequency: "monthly" },
     { path: "/aboutus", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
-    // When new pages are added (portfolio, blog), add them here or generate them from their data files.
+    // When new pages are added (portfolio), add them here or generate them from their data files.
   ];
 
-  return pages.map(({ path, priority, changeFrequency }) => {
+  const sitePages: MetadataRoute.Sitemap = pages.map(({ path, priority, changeFrequency }) => {
     const slug = path.startsWith("/services/") ? path.slice("/services/".length) : "";
     const date = LAST_MODIFIED[path] ?? SERVICE_LAST_MODIFIED[slug] ?? V2_LAUNCH;
     return {
@@ -42,4 +47,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority,
     };
   });
+
+  // An empty blog is left out until its first post.
+  if (posts.length === 0) return sitePages;
+  const newest = Math.max(...posts.map((p) => new Date(p.updatedAt).getTime()));
+  return [
+    ...sitePages,
+    { url: `${SITE.url}/blog`, lastModified: new Date(newest), changeFrequency: "weekly", priority: 0.7 },
+    ...posts.map((p) => ({
+      url: `${SITE.url}/blog/${p.slug}`,
+      lastModified: new Date(p.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
 }

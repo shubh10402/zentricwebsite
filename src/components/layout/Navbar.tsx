@@ -10,6 +10,7 @@ import { SERVICE_GROUPS, SERVICE_LIST, servicesInGroup } from "@/data/service-li
 
 const LINKS = [
   { href: "/aboutus", label: "About" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -62,11 +63,14 @@ export default function Navbar() {
   // Lock page scroll while the mobile panel is open.
   useEffect(() => {
     if (!mobOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // On <html> only. Locking <body> as well (Lenis already locks <html>) makes body its own
+    // scroll box: the sticky header then scrolls off screen and the page loses its place.
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
     lenis?.stop();
     return () => {
-      document.body.style.overflow = prev;
+      root.style.overflow = prev;
       lenis?.start();
     };
   }, [mobOpen, lenis]);
@@ -148,7 +152,11 @@ export default function Navbar() {
               </li>
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} aria-current={current(l.href)}>
+                  <Link
+                    href={l.href}
+                    aria-current={current(l.href)}
+                    className={pathname.startsWith(`${l.href}/`) ? "cur" : undefined}
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -194,7 +202,10 @@ export default function Navbar() {
 
           <div className="nav-side">
             <Link href="/contact" className="btn btn-p nav-cta">
-              Plan your project <ArrowRight aria-hidden="true" />
+              <span>
+                Plan <span className="nav-cta-your">your </span>project
+              </span>
+              <ArrowRight aria-hidden="true" />
             </Link>
             <button
               ref={burgerRef}
@@ -235,14 +246,17 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
+          <Link href="/contact" className="btn btn-p">
+            Plan your project
+          </Link>
           <Link href="/aboutus" className="ml" aria-current={current("/aboutus")}>
             About
           </Link>
+          <Link href="/blog" className="ml" aria-current={current("/blog")}>
+            Blog
+          </Link>
           <Link href="/contact" className="ml" aria-current={current("/contact")}>
             Contact
-          </Link>
-          <Link href="/contact" className="btn btn-p">
-            Plan your project
           </Link>
         </nav>
       </div>

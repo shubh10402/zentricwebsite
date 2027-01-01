@@ -10,22 +10,30 @@ type PageMeta = {
   /** Use the title as-is, without the brand template. */
   absoluteTitle?: boolean;
   noindex?: boolean;
+  /** Blog posts: dates for link previews, and the post's own 1200 x 630 picture. */
+  article?: { publishedTime: string; modifiedTime: string; image?: { url: string; alt: string } };
 };
 
 /**
  * Builds complete page metadata. Next.js replaces (not merges) the
  * openGraph and twitter objects per page, so every page needs them in full.
  */
-export function pageMetadata({ title, description, path, absoluteTitle, noindex }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle, noindex, article }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE.shortName}`;
   // Named explicitly: a page that sets openGraph loses the root opengraph-image file.
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.name}, ${SITE.city}` };
+  const image = {
+    width: 1200,
+    height: 630,
+    ...(article?.image ?? { url: "/opengraph-image", alt: `${SITE.name}, ${SITE.city}` }),
+  };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article", publishedTime: article.publishedTime, modifiedTime: article.modifiedTime }
+        : { type: "website" }),
       locale: "en_IN",
       siteName: SITE.name,
       url: path,

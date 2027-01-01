@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, ShoppingBag } from "lucide-react";
+import { IoBatteryFull, IoCellular, IoWifi } from "react-icons/io5";
+import { MdBakeryDining } from "react-icons/md";
+import { PiGiftFill } from "react-icons/pi";
 
 type Copy = {
   url: string;
@@ -11,6 +14,8 @@ type Copy = {
   secondary: string;
   cards: string[];
   phoneHeadline: string;
+  phoneItem: string;
+  phonePrice: string;
   phoneButton: string;
   toastTitle: string;
   toastText: string;
@@ -31,6 +36,8 @@ const VARIANTS: Record<Variant, Copy> = {
     secondary: "Menu",
     cards: ["Sourdough", "Croissants", "Custom cakes"],
     phoneHeadline: "Fresh bakes, every morning",
+    phoneItem: "Butter croissant",
+    phonePrice: "₹120",
     phoneButton: "Order now",
     toastTitle: "New order received",
     toastText: "2 sourdough loaves, 7:30 am",
@@ -43,6 +50,8 @@ const VARIANTS: Record<Variant, Copy> = {
     secondary: "Gifts",
     cards: ["Sourdough", "Cookie tin", "Gift box"],
     phoneHeadline: "Gift boxes, shipped fast",
+    phoneItem: "Festive box",
+    phonePrice: "₹899",
     phoneButton: "Add to cart",
     toastTitle: "New order received",
     toastText: "1 gift box, paid online",
@@ -206,6 +215,7 @@ export default function BuildStage({
   const cursorStyle = cursor
     ? ({ "--cx": cursor.x, "--cy": cursor.y } as React.CSSProperties)
     : undefined;
+  const Product = c.store ? PiGiftFill : MdBakeryDining;
   const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
 
   return (
@@ -241,7 +251,9 @@ export default function BuildStage({
                   />
                 </div>
               </div>
-              <div className="m m-img" style={i(11)} />
+              <div className="m m-img" style={i(11)}>
+                <Product />
+              </div>
             </div>
             <div className="m-cards">
               {c.cards.map((name, n) => (
@@ -269,16 +281,46 @@ export default function BuildStage({
           </div>
         </div>
         <div className="pw">
-          <div className="site">
-            <div className="m m-logo" style={i(3)} data-t={c.logo} />
-            <div className="m m-h" style={i(6)} data-t={c.phoneHeadline} />
-            <div className="m m-img" style={i(9)} />
-            <div className="m m-btn" style={i(11)} data-t={c.phoneButton} />
-            <div className={`toast${toast ? " in" : ""}`}>
-              <i />
-              <div>
-                <span data-t={c.toastTitle} />
-                <small data-t={c.toastText} />
+          <div className="pf">
+            <i className="pf-key" />
+            <i className="pf-key" />
+            <i className="pf-key" />
+            <i className="pf-key" />
+            <div className="pf-glass">
+              <div className="site">
+                <span className="pf-time" data-t="9:41" />
+                <span className="pf-island" />
+                <span className="pf-glyphs">
+                  <IoCellular />
+                  <IoWifi />
+                  <IoBatteryFull />
+                </span>
+                <div className="pf-bar">
+                  <div className="m m-logo" style={i(3)} data-t={c.logo} />
+                  <div className="m pf-bag" style={i(4)}>
+                    <ShoppingBag strokeWidth={2.2} />
+                  </div>
+                </div>
+                <div className="m m-h" style={i(6)} data-t={c.phoneHeadline} />
+                <div className="m m-img" style={i(9)}>
+                  <Product />
+                </div>
+                <div className="pf-item">
+                  <div className="m" style={i(10)} data-t={c.phoneItem} />
+                  <div className="m" style={i(10)} data-t={c.phonePrice} />
+                </div>
+                <div className="m m-btn" style={i(11)} data-t={c.phoneButton} />
+                <span className="pf-home" />
+                {/* Arrives as an iPhone notification: from the top, below the camera. */}
+                <div className={`toast${toast ? " in" : ""}`}>
+                  <i>
+                    <Product />
+                  </i>
+                  <div>
+                    <span data-t={c.toastTitle} />
+                    <small data-t={c.toastText} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

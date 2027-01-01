@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The blog editor is its own project.
+    "studio/**",
     // Vendored Stageshow kit (MIT), copied unchanged from the skill.
     "src/components/stageshow/kit/**",
   ]),

@@ -12,6 +12,7 @@ const KEY_SERVICES = ["website-development", "mobile-app-development", "ecommerc
 const COMPANY = [
   { href: "/aboutus", label: "About us" },
   { href: "/hire-developers", label: "Hire developers" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 

@@ -6,7 +6,7 @@ const PORT = Number(process.env.PW_PORT ?? 3124);
 /**
  * V2 acceptance tests (spec section 12). Uses the installed Google Chrome
  * (channel "chrome"), so no Playwright browser download is needed.
- * Run `npm run build` first; the tests start `next start` themselves.
+ * Run `npm run build:test` first (a build with sample blog posts); the tests start the server themselves.
  */
 export default defineConfig({
   testDir: "./tests",
@@ -26,7 +26,7 @@ export default defineConfig({
     { name: "desktop-reduced", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" } },
   ],
   webServer: {
-    command: `npx next start -p ${PORT}`,
+    command: `node tests/fake-sanity.mjs start -p ${PORT}`,
     port: PORT,
     reuseExistingServer: true,
     timeout: 60_000,

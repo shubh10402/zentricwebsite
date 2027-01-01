@@ -10,6 +10,8 @@ const ROUTES: { path: string; title: string }[] = [
   { path: "/hire-developers", title: "Hire Web & App Developers in India | Zentric" },
   { path: "/aboutus", title: "About Us – Web & App Developers in Ahmedabad | Zentric" },
   { path: "/contact", title: "Contact Us – Get a Free Website Quote | Zentric" },
+  { path: "/blog", title: "Blog: Websites, Apps & SEO Guides | Zentric" },
+  { path: "/blog/website-cost-in-india", title: "Website Cost in India: A Simple Guide | Zentric" },
 ];
 
 const project = () => test.info().project.name;
@@ -330,7 +332,7 @@ test("footer: trimmed link lists, icons on contact and social links, full wordma
     "/services",
   ]);
   const company = await foot.locator('nav[aria-label="Company"] a').allTextContents();
-  expect(company.map((t) => t.trim())).toEqual(["About us", "Hire developers", "Contact"]);
+  expect(company.map((t) => t.trim())).toEqual(["About us", "Hire developers", "Blog", "Contact"]);
   const contact = foot.locator(".foot-contact a");
   expect(await contact.count()).toBeGreaterThanOrEqual(3);
   for (const a of await contact.all()) await expect(a.locator("svg")).toHaveCount(1);
