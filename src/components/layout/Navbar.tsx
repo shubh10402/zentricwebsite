@@ -29,6 +29,7 @@ export default function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobOpen, setMobOpen] = useState(false);
   const [mobTop, setMobTop] = useState(78);
+  const [mobServices, setMobServices] = useState(false);
 
   const onServices = pathname.startsWith("/services");
   const current = (href: string) => (pathname === href ? "page" : undefined);
@@ -54,6 +55,7 @@ export default function Navbar() {
       if (open && headerRef.current) {
         // Measured on open: a banner or the scroll position can move the header.
         setMobTop(Math.max(0, headerRef.current.getBoundingClientRect().bottom));
+        setMobServices(false); // every visit to the menu starts short
       }
       setMobOpen(open);
     },
@@ -227,6 +229,8 @@ export default function Navbar() {
         id="mob"
         className={`mob${mobOpen ? " open" : ""}`}
         style={{ top: mobTop }}
+        // Lenis is stopped while the menu is open and would block scrolling in here too.
+        data-lenis-prevent
         inert={!mobOpen}
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) setMobOpen(false);
@@ -236,19 +240,27 @@ export default function Navbar() {
           <Link href="/" className="ml" aria-current={current("/")}>
             Home
           </Link>
-          <Link href="/services" className="ml" aria-current={current("/services")}>
-            Services
-          </Link>
-          <div className="sub">
-            {SERVICE_LIST.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} aria-current={current(`/services/${s.slug}`)}>
-                {s.name}
+          <button
+            type="button"
+            className={`ml${onServices ? " cur" : ""}`}
+            aria-expanded={mobServices}
+            aria-controls="mob-services"
+            onClick={() => setMobServices(!mobServices)}
+          >
+            Services <ChevronDown aria-hidden="true" />
+          </button>
+          <div id="mob-services" className={`sub${mobServices ? " open" : ""}`} inert={!mobServices}>
+            <div>
+              <Link href="/services" aria-current={current("/services")}>
+                All services
               </Link>
-            ))}
+              {SERVICE_LIST.map((s) => (
+                <Link key={s.slug} href={`/services/${s.slug}`} aria-current={current(`/services/${s.slug}`)}>
+                  {s.name}
+                </Link>
+              ))}
+            </div>
           </div>
-          <Link href="/contact" className="btn btn-p">
-            Plan your project
-          </Link>
           <Link href="/aboutus" className="ml" aria-current={current("/aboutus")}>
             About
           </Link>
@@ -257,6 +269,9 @@ export default function Navbar() {
           </Link>
           <Link href="/contact" className="ml" aria-current={current("/contact")}>
             Contact
+          </Link>
+          <Link href="/contact" className="btn btn-p">
+            Plan your project
           </Link>
         </nav>
       </div>

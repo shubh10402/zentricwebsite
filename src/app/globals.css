@@ -503,6 +503,7 @@ html.lenis body {
       padding: 12px var(--pad) calc(40px + env(safe-area-inset-bottom));
       overflow: auto;
       overscroll-behavior: contain;
+      scrollbar-width: none;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-10px);
@@ -511,34 +512,79 @@ html.lenis body {
         transform 0.3s var(--ease),
         visibility 0.25s;
     }
+    .mob::-webkit-scrollbar {
+      display: none;
+    }
     .mob.open {
       opacity: 1;
       visibility: visible;
       transform: none;
     }
-    .mob a.ml {
-      display: block;
+    .mob .ml {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
       font-size: 1.7rem;
       font-weight: 600;
       letter-spacing: -0.03em;
       padding: 10px 0;
       border-bottom: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
     }
-    .mob a.ml[aria-current="page"] {
+    .mob .ml[aria-current="page"],
+    .mob .ml.cur {
       color: var(--acc);
+    }
+    .mob .ml svg {
+      width: 24px;
+      height: 24px;
+      color: var(--mute);
+      transition: transform 0.3s var(--ease);
+    }
+    .mob .ml[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    /* The services list slides open to its own height. */
+    .mob .sub {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.35s var(--ease-out),
+        visibility 0.35s;
+    }
+    .mob .sub.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    .mob .sub > div {
+      overflow: hidden;
     }
     .mob .sub a {
       display: block;
       font-size: 1.02rem;
       font-weight: 500;
       color: var(--mute);
-      padding: 7px 0;
+      padding: 9px 0;
+    }
+    .mob .sub a:first-child {
+      margin-top: 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .mob .sub a:last-child {
+      margin-bottom: 8px;
+    }
+    .mob .sub.open + .ml {
+      border-top: 1px solid var(--line);
     }
     .mob .sub a[aria-current="page"] {
       color: var(--acc);
     }
     .mob .btn {
-      margin-block: 12px 10px;
+      margin-top: 24px;
       width: 100%;
     }
   }
@@ -741,6 +787,9 @@ html.lenis body {
     position: absolute;
     inset: 0;
     background: radial-gradient(60% 50% at 78% 30%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 70%);
+    /* Fades in below the top bar, so the glow has no edge there. */
+    -webkit-mask-image: linear-gradient(transparent, #000 180px);
+    mask-image: linear-gradient(transparent, #000 180px);
     pointer-events: none;
   }
   .hero-in {
@@ -3295,12 +3344,112 @@ html.lenis body {
     gap: clamp(28px, 5vw, 72px);
     align-items: center;
   }
+  .ph-split.wide-text {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
   @media (max-width: 900px) {
-    .ph-split {
+    .ph-split,
+    .ph-split.wide-text {
       grid-template-columns: 1fr;
     }
     .ph-vis {
       max-width: 620px;
+    }
+  }
+  /* Services hero: jump to a group. One card, three rows; three small buttons on phones. */
+  .jump ul {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 8px;
+  }
+  .jump li + li {
+    border-top: 1px solid var(--line);
+  }
+  .jump a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 16px;
+  }
+  .jump b {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    transition: color 0.25s;
+  }
+  .jump span {
+    display: block;
+    margin-top: 5px;
+    color: var(--mute);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .jump i {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--acc);
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .jump i svg {
+    width: 17px;
+    height: 17px;
+  }
+  .jump a:hover b {
+    color: var(--acc);
+  }
+  .jump a:hover i {
+    background: var(--acc);
+    color: var(--on-acc);
+  }
+  @media (max-width: 900px) {
+    .jump ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .jump li + li {
+      border-top: 0;
+    }
+    .jump a {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .jump b {
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .jump span {
+      display: none;
+    }
+    .jump i,
+    .jump a:hover i {
+      width: auto;
+      height: auto;
+      background: none;
+      color: var(--acc);
+    }
+    .jump i svg {
+      width: 14px;
+      height: 14px;
     }
   }
   .crumbs ol {

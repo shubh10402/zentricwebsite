@@ -25,7 +25,7 @@ export default function ServiceGroups() {
         {SERVICE_GROUPS.map((g, i) => {
           const ill = ILLUSTRATIONS[g.key];
           return (
-            <section key={g.key} className={`group${i % 2 ? " flip" : ""}`} aria-labelledby={`g-${g.key}`}>
+            <section key={g.key} id={g.key} className={`group${i % 2 ? " flip" : ""}`} aria-labelledby={`g-${g.key}`}>
               <div>
                 <h2 id={`g-${g.key}`}>{g.name}</h2>
                 <p className="group-text">{g.text}</p>

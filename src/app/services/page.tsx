@@ -1,5 +1,6 @@
 import PageHero from "@/components/hero/PageHero";
 import JsonLd from "@/components/JsonLd";
+import GroupJump from "@/components/sections/GroupJump";
 import CtaBand from "@/components/sections/CtaBand";
 import ServiceGroups from "@/components/sections/ServiceGroups";
 import StepsGrid from "@/components/sections/StepsGrid";
@@ -40,6 +41,8 @@ export default function ServicesPage() {
         breadcrumbs={[{ name: "Services", path: "/services" }]}
         title="Web, app, SEO and digital marketing services"
         lede="Ten services across building, running and growing your business online. Hire us for one, or let one team handle the whole project."
+        visual={<GroupJump />}
+        wideText
       >
         <PlanButton />
       </PageHero>

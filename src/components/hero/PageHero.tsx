@@ -8,10 +8,12 @@ type Props = {
   children?: React.ReactNode;
   /** Right-hand visual: renders the split layout (stacks under 900px). */
   visual?: React.ReactNode;
+  /** Gives the text more of the width than the visual. */
+  wideText?: boolean;
 };
 
 /** Inner-page hero: breadcrumb, H1, lede, actions; optional visual on the right. */
-export default function PageHero({ breadcrumbs, title, lede, children, visual }: Props) {
+export default function PageHero({ breadcrumbs, title, lede, children, visual, wideText }: Props) {
   const text = (
     <div>
       <Breadcrumbs items={breadcrumbs} />
@@ -22,7 +24,7 @@ export default function PageHero({ breadcrumbs, title, lede, children, visual }:
   );
   return (
     <header className="ph">
-      <div className={`wrap${visual ? " ph-split" : ""}`}>
+      <div className={`wrap${visual ? " ph-split" : ""}${wideText ? " wide-text" : ""}`}>
         {text}
         {visual && <div className="ph-vis">{visual}</div>}
       </div>

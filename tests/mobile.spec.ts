@@ -46,14 +46,60 @@ test.describe("phone top bar and menu", () => {
     expect(await page.locator("header.nav").evaluate((h) => Math.round(h.getBoundingClientRect().top))).toBe(0);
   });
 
-  test("Plan your project comes right after the services in the menu", async ({ page }) => {
+  test("Services is a dropdown: closed at first, opens and closes on a tap", async ({ page }) => {
     await page.goto("/");
     await touchMenuButton(page);
-    const names = await page.locator("#mob a").allInnerTexts();
-    const at = names.findIndex((n) => n.trim() === "Plan your project");
-    expect(names[at - 1].trim()).toBe("Website Maintenance");
-    expect(names[at + 1].trim()).toBe("About");
-    expect(names.filter((n) => n.trim() === "Plan your project")).toHaveLength(1);
+    const toggle = page.locator("#mob").getByRole("button", { name: "Services" });
+    const list = page.locator("#mob-services");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(list.getByRole("link")).toHaveCount(0); // closed: not reachable by keyboard or screen reader
+    await toggle.tap();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(list.getByRole("link")).toHaveCount(11); // all services, plus the ten of them
+    await expect(list.getByRole("link").first()).toHaveAttribute("href", "/services");
+    await expect(list.getByRole("link").last()).toBeVisible();
+    await expect(page.locator("#mob")).toHaveClass(/open/); // the menu itself stays open
+    await toggle.tap();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(list.getByRole("link")).toHaveCount(0);
+    // A service opens its page and closes the menu; next time Services starts closed again.
+    await toggle.tap();
+    await list.getByRole("link", { name: "SEO Services" }).tap();
+    await expect(page).toHaveURL(/\/services\/seo$/);
+    await expect(page.locator("#mob")).not.toHaveClass(/open/);
+    await touchMenuButton(page);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("with Services open, a finger swipe scrolls the menu to its end; no scroll bar, page stays still", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/lenis/); // it used to block the swipe
+    await touchMenuButton(page);
+    await page.locator("#mob").getByRole("button", { name: "Services" }).tap();
+    await page.waitForTimeout(500);
+    const cdp = await page.context().newCDPSession(page);
+    for (let swipe = 0; swipe < 2; swipe++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 190, y: 600 }] });
+      for (let y = 585; y >= 150; y -= 15) {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 190, y }] });
+        await page.waitForTimeout(8);
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await page.waitForTimeout(300);
+    }
+    await expect(page.locator("#mob .btn")).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await page.locator("#mob").evaluate((m) => getComputedStyle(m).scrollbarWidth)).toBe("none");
+  });
+
+  test("Plan your project is at the bottom of the menu, and the closed menu fits the screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 }); // an iPhone with Safari's bars showing
+    await page.goto("/");
+    await touchMenuButton(page);
+    const names = (await page.locator("#mob nav > *").evaluateAll((els) => els.map((e) => (e.id ? "" : (e.textContent ?? "").trim())))).filter(Boolean);
+    expect(names).toEqual(["Home", "Services", "About", "Blog", "Contact", "Plan your project"]);
+    await expect(page.locator("#mob .btn")).toBeInViewport({ ratio: 1 });
     await page.locator("#mob .btn").tap();
     await expect(page).toHaveURL(/\/contact$/);
     await expect(page.locator("#mob")).not.toHaveClass(/open/);

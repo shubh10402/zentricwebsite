@@ -17,7 +17,8 @@ export function useScrollTo() {
   return useCallback(
     (el: HTMLElement | null) => {
       if (!el) return;
-      if (lenis) lenis.scrollTo(el, { offset: -80 });
+      // Lenis reads scroll-padding-top from <html>, which already leaves room for the top bar.
+      if (lenis) lenis.scrollTo(el);
       else el.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" });
     },
     [lenis],
